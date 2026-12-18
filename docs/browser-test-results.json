@@ -1,0 +1,111 @@
+{
+  "passed": 26,
+  "total": 26,
+  "checks": [
+    [
+      "mobile title",
+      true
+    ],
+    [
+      "mobile no horizontal overflow",
+      true
+    ],
+    [
+      "suspicious example danger",
+      true
+    ],
+    [
+      "danger banner",
+      true
+    ],
+    [
+      "english switch",
+      true
+    ],
+    [
+      "simplified switch",
+      true
+    ],
+    [
+      "batch 3 results",
+      true
+    ],
+    [
+      "QR generated svg",
+      true
+    ],
+    [
+      "PNG download exists",
+      true
+    ],
+    [
+      "image decode roundtrip gov.hk",
+      true
+    ],
+    [
+      "ad slot visible in free general",
+      true
+    ],
+    [
+      "ad not inside result/camera",
+      true
+    ],
+    [
+      "ad close hides",
+      true
+    ],
+    [
+      "ad close remembered",
+      true
+    ],
+    [
+      "ad back after prefs reset",
+      true
+    ],
+    [
+      "paid-demo hides ad",
+      true
+    ],
+    [
+      "focus mode hides ad",
+      true
+    ],
+    [
+      "xlarge contrast no overflow",
+      true
+    ],
+    [
+      "service worker ready",
+      true
+    ],
+    [
+      "offline reload renders",
+      true
+    ],
+    [
+      "tablet title",
+      true
+    ],
+    [
+      "tablet no horizontal overflow",
+      true
+    ],
+    [
+      "desktop title",
+      true
+    ],
+    [
+      "desktop no horizontal overflow",
+      true
+    ],
+    [
+      "no console/page errors",
+      true
+    ],
+    [
+      "no external/ad requests",
+      true
+    ]
+  ],
+  "errors": []
+}

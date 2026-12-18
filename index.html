@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5d56">
+<meta name="description" content="QR 防騙檢查：掃描後先顯示真正主域名同風險，絕不自動開啟連結。本機處理、三語、長者友善。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>QR 防騙檢查</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/icon.svg" alt="" width="54" height="54">
+    <div><h1 data-i18n="appName">QR 防騙檢查</h1><p data-i18n="tagline">掃描後先停一停，睇清去邊度，先決定開唔開。</p></div>
+  </div>
+  <div class="top-actions">
+    <span class="badge" data-i18n="privacyBadge">本機處理 · 不自動開啟 · 不追蹤</span>
+    <span id="netStatus" class="badge muted" role="status"></span>
+    <button id="installBtn" class="btn secondary hidden" type="button" data-i18n="install">安裝到裝置</button>
+  </div>
+</header>
+
+<div class="toolbar" aria-label="settings">
+  <div class="segmented" role="group" aria-label="mode">
+    <button id="modeGeneral" type="button" class="seg active" data-i18n="general">一般模式</button>
+    <button id="modeAdvanced" type="button" class="seg" data-i18n="advanced">進階模式</button>
+  </div>
+  <label><span data-i18n="language">語言</span>
+    <select id="langSelect"><option value="zh-Hant">繁體中文（香港）</option><option value="zh-Hans">简体中文</option><option value="en">English</option></select>
+  </label>
+  <details class="settings">
+    <summary data-i18n="settings">顯示設定</summary>
+    <div class="settings-grid">
+      <label><span data-i18n="fontSize">字體大小</span>
+        <select id="fontSelect"><option value="normal" data-i18n="fontNormal">標準</option><option value="large" data-i18n="fontLarge">大字</option><option value="xlarge" data-i18n="fontXLarge">特大字</option></select></label>
+      <label><span data-i18n="theme">顯示主題</span>
+        <select id="themeSelect"><option value="light" data-i18n="themeLight">淺色</option><option value="dark" data-i18n="themeDark">深色</option><option value="contrast" data-i18n="themeContrast">高對比</option></select></label>
+      <label class="check"><input id="motionToggle" type="checkbox"> <span data-i18n="reduceMotion">減少動畫</span></label>
+      <label class="check"><input id="focusToggle" type="checkbox"> <span data-i18n="focusMode">專注／低刺激模式（自動隱藏廣告）</span></label>
+      <label><span data-i18n="entitlement">版本</span>
+        <select id="entitlementSelect"><option value="free" data-i18n="entitlementFree">免費版（示範廣告位）</option><option value="paid-demo" data-i18n="entitlementPaidDemo">付費去廣告（示範切換，未接付款）</option></select></label>
+      <p class="hint" data-i18n="entitlementNote">付費狀態只存呢部裝置；示範切換唔代表已購買。真付款日後先接。</p>
+    </div>
+  </details>
+</div>
+
+<main id="main" class="layout">
+  <section class="card hero-card" aria-labelledby="scanHeading">
+    <div class="card-head"><span class="step">1</span><div><h2 id="scanHeading" data-i18n="scanTitle">掃 QR 檢查</h2><p data-i18n="scanDesc">用相機或相片讀取 QR。讀到內容後會即刻停低，唔會自動開連結。</p></div></div>
+    <div id="cameraBox" class="camera-box hidden">
+      <video id="cameraVideo" playsinline muted aria-label="camera"></video>
+      <div class="scan-frame" aria-hidden="true"></div>
+      <p id="cameraStatus" role="status"></p>
+    </div>
+    <p class="hint" data-i18n="cameraHint">將 QR 放喺框入面，保持穩定。相機畫面只喺呢部裝置處理。</p>
+    <div class="button-row">
+      <button id="startCameraBtn" class="btn primary big" type="button" data-i18n="startCamera">開啟相機掃描</button>
+      <button id="stopCameraBtn" class="btn danger big hidden" type="button" data-i18n="stopCamera">停止相機</button>
+      <label class="btn secondary big file-btn"><span data-i18n="chooseImage">揀相片／截圖</span><input id="imageInput" type="file" accept="image/*"></label>
+    </div>
+    <p id="scanMessage" class="message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="pasteHeading">
+    <div class="card-head"><span class="step">2</span><div><h2 id="pasteHeading" data-i18n="pasteTitle">貼上網址／內容檢查</h2><p data-i18n="pasteDesc">收到連結或 QR 內容時，貼喺度先檢查，唔好直接撳開。</p></div></div>
+    <label class="sr-only" for="pasteInput" data-i18n="pasteTitle">貼上網址／內容檢查</label>
+    <textarea id="pasteInput" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="button-row">
+      <button id="checkBtn" class="btn primary big" type="button" data-i18n="checkNow">立即檢查</button>
+      <button id="exampleBtn" class="btn secondary" type="button" data-i18n="example">試吓可疑例子</button>
+      <button id="clearPasteBtn" class="btn ghost" type="button" data-i18n="clear">清除</button>
+    </div>
+  </section>
+
+  <section id="resultCard" class="card result hidden" aria-labelledby="resultHeading" aria-live="polite">
+    <div class="card-head"><span class="step">✓</span><div><h2 id="resultHeading" data-i18n="resultTitle">檢查結果</h2><p><span data-i18n="contentType">內容類型</span>：<strong id="resultType"></strong></p></div></div>
+    <div id="levelBanner" class="level-banner">
+      <div id="levelIcon" class="level-icon" aria-hidden="true">!</div>
+      <div><h3 id="levelTitle"></h3><p id="levelNote"></p></div>
+    </div>
+    <div id="domainBlock" class="domain-block">
+      <p data-i18n="realDomain">真正主域名</p>
+      <strong id="realDomain"></strong>
+      <span id="subdomainLine"></span>
+    </div>
+    <h3 data-i18n="reasons">點解要留意</h3>
+    <ul id="findingList" class="finding-list"></ul>
+    <h3 data-i18n="fullContent">QR 完整內容</h3>
+    <pre id="fullContent" tabindex="0"></pre>
+    <div class="button-row">
+      <button id="revealBtn" class="btn ghost hidden" type="button" data-i18n="reveal">顯示完整敏感內容</button>
+      <button id="copyBtn" class="btn secondary" type="button" data-i18n="copyContent">複製內容</button>
+      <button id="speakBtn" class="btn secondary" type="button" data-i18n="speak">朗讀結果</button>
+    </div>
+    <div id="urlBreakdown" class="advanced-only">
+      <h3 data-i18n="urlBreakdown">網址拆解</h3>
+      <dl id="urlParts" class="parts"></dl>
+    </div>
+    <h3 data-i18n="nextStep">安全下一步</h3>
+    <div class="button-row">
+      <button id="scameterBtn" class="btn primary big" type="button" data-i18n="scameter">複製網址去防騙視伏器查</button>
+      <a class="btn secondary big" href="tel:18222" data-i18n="call18222">致電防騙易 18222</a>
+      <button id="doNotOpenBtn" class="btn ghost big" type="button" data-i18n="doNotOpen">唔開，返去檢查</button>
+    </div>
+    <div class="open-zone">
+      <button id="openBtn" class="btn warning hidden" type="button"></button>
+    </div>
+    <p id="resultMessage" class="message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="createHeading">
+    <div class="card-head"><span class="step">3</span><div><h2 id="createHeading" data-i18n="createTitle">製作 QR</h2><p data-i18n="createDesc">喺本機製作 QR，內容唔會上傳。列印前請再掃描一次核對。</p></div></div>
+    <label><span data-i18n="payloadType">QR 類型</span>
+      <select id="payloadType">
+        <option value="url" data-i18n="typeUrl">網址</option><option value="text" data-i18n="typeText">文字</option>
+        <option value="wifi" data-i18n="typeWifi">Wi-Fi</option><option value="phone" data-i18n="typePhone">電話</option>
+        <option value="sms" data-i18n="typeSms">SMS 短訊</option><option value="email" data-i18n="typeEmail">電郵</option>
+        <option value="contact" data-i18n="typeContact">聯絡人</option>
+      </select></label>
+    <div id="payloadFields" class="form-grid"></div>
+    <div class="advanced-only form-grid">
+      <label><span data-i18n="size">尺寸</span><select id="qrSize"><option>512</option><option selected>768</option><option>1024</option></select></label>
+      <label><span data-i18n="margin">邊距</span><select id="qrMargin"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select></label>
+      <label><span data-i18n="errorLevel">容錯等級</span><select id="qrLevel"><option>L</option><option selected>M</option><option>Q</option><option>H</option></select></label>
+    </div>
+    <div class="button-row"><button id="generateBtn" class="btn primary big" type="button" data-i18n="generate">生成 QR</button></div>
+    <div id="qrOutput" class="qr-output hidden">
+      <div id="qrPreview" role="img" aria-label="QR preview"></div>
+      <div>
+        <h3 data-i18n="qrContent">將寫入 QR 嘅內容</h3><pre id="qrPayload"></pre>
+        <p id="qrWarning" class="message"></p>
+        <div class="button-row">
+          <button id="downloadPngBtn" class="btn secondary" type="button" data-i18n="downloadPng">下載 PNG</button>
+          <button id="downloadSvgBtn" class="btn secondary" type="button" data-i18n="downloadSvg">下載 SVG</button>
+          <button id="printBtn" class="btn secondary" type="button" data-i18n="printQr">列印 QR 卡</button>
+        </div>
+      </div>
+    </div>
+    <p id="createMessage" class="message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card advanced-only" aria-labelledby="advancedHeading">
+    <h2 id="advancedHeading" data-i18n="advancedTitle">進階工具</h2>
+    <h3 data-i18n="batchTitle">批量檢查</h3>
+    <p data-i18n="batchDesc">每行貼一條網址或 QR 內容，最多 200 項。只喺本機檢查。</p>
+    <textarea id="batchInput" rows="6" autocomplete="off" spellcheck="false"></textarea>
+    <div class="button-row">
+      <button id="batchRunBtn" class="btn primary" type="button" data-i18n="batchRun">開始批量檢查</button>
+      <button id="exportCsvBtn" class="btn secondary" type="button" data-i18n="exportCsv">匯出 CSV</button>
+      <button id="exportJsonBtn" class="btn secondary" type="button" data-i18n="exportJson">匯出 JSON</button>
+    </div>
+    <div id="batchResults" class="batch-results"></div>
+    <h3 data-i18n="historyTitle">本機歷史</h3>
+    <p data-i18n="historyDesc">預設不保存。開啟後只存喺呢部裝置，可隨時清除。</p>
+    <label class="check"><input id="historyToggle" type="checkbox"> <span data-i18n="historyEnable">保存檢查歷史（只存本機）</span></label>
+    <div class="button-row"><button id="historyClearBtn" class="btn ghost" type="button" data-i18n="historyClear">清除全部歷史</button></div>
+    <ul id="historyList" class="history-list"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="rulesHeading">
+    <h2 id="rulesHeading" data-i18n="rulesTitle">風險規則說明</h2>
+    <p data-i18n="rulesDesc">本工具只檢查 QR 寫住嘅文字結構，唔會跟隨轉址、唔會抓取網站，亦不能證明網站安全。</p>
+    <div class="rules-grid">
+      <article><h3 data-i18n="ruleShortener">短網址</h3><p data-i18n="ruleShortenerDesc">睇唔到最終目的地，轉址亦可能日後改變。</p></article>
+      <article><h3 data-i18n="ruleDomain">仿冒域名</h3><p data-i18n="ruleDomainDesc">逐字睇真正主域名，子域名同路徑可以任意寫。</p></article>
+      <article><h3 data-i18n="ruleCredentials">@ 混淆</h3><p data-i18n="ruleCredentialsDesc">@ 前面唔係真正主機，真正網站喺 @ 後面。</p></article>
+      <article><h3 data-i18n="ruleIpPuny">IP／punycode</h3><p data-i18n="ruleIpPunyDesc">IP 主機或 xn-- 域名要特別小心。</p></article>
+      <article><h3 data-i18n="ruleScheme">危險協定</h3><p data-i18n="ruleSchemeDesc">javascript、data、file 等唔係一般網頁，直接阻止開啟。</p></article>
+      <article><h3 data-i18n="ruleDownload">下載／安裝</h3><p data-i18n="ruleDownloadDesc">APK、EXE、描述檔等檔案唔好隨便下載安裝。</p></article>
+    </div>
+    <p><span data-i18n="rulesVersion">規則版本</span>：<strong id="rulesVersion"></strong></p>
+    <h2 data-i18n="aboutTitle">私隱與限制</h2>
+    <p data-i18n="aboutBody">無帳號、無廣告、無追蹤、無後端。相機、相片同 QR 內容只喺裝置本機處理。</p>
+  </section>
+  <aside id="adSlot" class="ad-slot" aria-label="advertisement demo">
+    <div class="ad-head"><span data-i18n="adLabel">廣告（示範位）</span>
+      <button id="adCloseBtn" class="ad-close" type="button" data-i18n="adClose">關閉廣告示範位</button></div>
+    <p data-i18n="adBody">呢度係本機示範位，未接 AdSense、冇追蹤腳本、唔會收集資料。廣告唔會出現喺掃描、結果或警告附近。</p>
+  </aside>
+</main>
+<footer data-i18n="footer">QR 防騙檢查 · 本機私隱優先 · 未公開試點版</footer>
+
+<dialog id="confirmDialog" aria-labelledby="confirmHeading">
+  <h2 id="confirmHeading" data-i18n="confirmTitle">再次確認</h2>
+  <p data-i18n="confirmBody">你即將開啟以下主域名嘅網站。請逐字核對，唔係預期網站就取消。</p>
+  <strong id="confirmDomain" class="confirm-domain"></strong>
+  <pre id="confirmUrl"></pre>
+  <div class="button-row">
+    <button id="confirmCancelBtn" class="btn secondary big" type="button" data-i18n="cancel">取消</button>
+    <button id="confirmOpenBtn" class="btn warning big" type="button" data-i18n="confirmOpen">確認開啟</button>
+  </div>
+</dialog>
+
+<section id="printCard" class="print-card" aria-hidden="true">
+  <h1 data-i18n="printTitle">QR 卡</h1><div id="printQr"></div><pre id="printPayload"></pre><p data-i18n="printNote">掃描前請核對內容；如有懷疑，先用 QR 防騙檢查。</p>
+</section>
+
+<script src="js/vendor/jsQR.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/vendor/qrcode_UTF8.js"></script>
+<script src="js/core.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
