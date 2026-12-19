@@ -33,3 +33,7 @@ Ad-free, free of charge, and open for everyone to use.
 This app is fully ad-free: no ad slots, no advertising or tracking scripts, and no paywall. Everyone can use all General and Advanced mode features free of charge.
 
 Status: v1.0.3 public pilot build; the GitHub repository is public, but no website is deployed and no payment is taken. See docs/BRAND_NAME_ICON.md for the quick name check (not legal advice).
+
+## License
+
+MIT License — open source, free for anyone to use. See [LICENSE](LICENSE).

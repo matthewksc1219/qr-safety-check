@@ -42,3 +42,7 @@ python3 scripts/automate.py
 本程式係冇廣告版：冇廣告位、唔載入任何廣告或追蹤腳本、冇付費牆；一般模式同進階模式全部功能，任何人都可以免費使用。
 
 狀態：v1.0.3 公開試點版，GitHub 倉庫已公開；網站未部署、未收款。名稱快速查核見 docs/BRAND_NAME_ICON.md（非法律意見）。
+
+## 授權
+
+MIT License 開源，冇廣告版、免費、任何人都可以用。見 [LICENSE](LICENSE)。
