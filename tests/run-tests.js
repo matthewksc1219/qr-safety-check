@@ -69,7 +69,21 @@ test('no external runtime URLs in app code',()=>{
   const files=['index.html','js/app.js','js/core.js','sw.js'];
   const allowed=['https://cyberdefender.hk/scameter/','http://www.w3.org/2000/svg'];
   for(const f of files){
-    const text=fs.readFileSync(path.join(root,f),'utf8');
+    let text=fs.readFileSync(path.join(root,f),'utf8');
+    if(f==='index.html'){
+      // Update-check banner: same-origin version.json only. Verify the block
+      // itself, then strip it and check the rest of the page as before.
+      const ucBlock=(text.match(/<!-- update-check:start -->[\s\S]*?<!-- update-check:end -->/)||[''])[0];
+      assert.ok(ucBlock,'update-check block present');
+      assert.ok(ucBlock.includes('urls.push("version.json")'),'update-check only queues same-origin version.json');
+      assert.strictEqual((ucBlock.match(/urls\.push\(/g)||[]).length,1,'update-check queues exactly one URL');
+      assert.ok(!/https?:\/\//.test(ucBlock),'update-check block has no external http(s) URL');
+      assert.ok(!/XMLHttpRequest|sendBeacon/.test(ucBlock),'update-check block has no XHR/beacon');
+      assert.strictEqual((ucBlock.match(/fetch\(/g)||[]).length,1,'update-check single fetch');
+      assert.ok(ucBlock.includes('fetch(urls[i]'),'update-check fetches queued same-origin version.json');
+      text=text.replace(/<!-- update-check:start -->[\s\S]*?<!-- update-check:end -->/,'');
+      assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(text),'no fetch/XHR/beacon outside update-check block in index.html');
+    }
     const urls=text.match(/https?:\/\/[^\s'"<)]+/g)||[];
     urls.forEach(u=>assert.ok(allowed.some(a=>u.startsWith(a))||u.includes('example'),f+' external '+u));
   }
