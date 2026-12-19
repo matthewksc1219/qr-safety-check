@@ -11,6 +11,25 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="css/app.css">
+<style id="overflow-guard">
+/* 移動端溢出防護（2026-12-19 統一標準）：唔畀任何元素撐闊頁面 */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+input[type="file"]{width:100%}
+label{max-width:100%}
+.modalbox,.dialog,[role="dialog"]{max-width:calc(100vw - 24px)}
+.bottom-nav,.bottomnav,.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:768px){
+  input,select,textarea{font-size:max(16px,1em) !important} /* 防 iOS 聚焦自動放大 */
+  header,.topbar,.headtools{flex-wrap:wrap}
+  .table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
@@ -42,10 +61,7 @@
       <label><span data-i18n="theme">顯示主題</span>
         <select id="themeSelect"><option value="light" data-i18n="themeLight">淺色</option><option value="dark" data-i18n="themeDark">深色</option><option value="contrast" data-i18n="themeContrast">高對比</option></select></label>
       <label class="check"><input id="motionToggle" type="checkbox"> <span data-i18n="reduceMotion">減少動畫</span></label>
-      <label class="check"><input id="focusToggle" type="checkbox"> <span data-i18n="focusMode">專注／低刺激模式（自動隱藏廣告）</span></label>
-      <label><span data-i18n="entitlement">版本</span>
-        <select id="entitlementSelect"><option value="free" data-i18n="entitlementFree">免費版（示範廣告位）</option><option value="paid-demo" data-i18n="entitlementPaidDemo">付費去廣告（示範切換，未接付款）</option></select></label>
-      <p class="hint" data-i18n="entitlementNote">付費狀態只存呢部裝置；示範切換唔代表已購買。真付款日後先接。</p>
+      <label class="check"><input id="focusToggle" type="checkbox"> <span data-i18n="focusMode">專注／低刺激模式</span></label>
     </div>
   </details>
 </div>
@@ -178,11 +194,6 @@
     <h2 data-i18n="aboutTitle">私隱與限制</h2>
     <p data-i18n="aboutBody">無帳號、無廣告、無追蹤、無後端。相機、相片同 QR 內容只喺裝置本機處理。</p>
   </section>
-  <aside id="adSlot" class="ad-slot" aria-label="advertisement demo">
-    <div class="ad-head"><span data-i18n="adLabel">廣告（示範位）</span>
-      <button id="adCloseBtn" class="ad-close" type="button" data-i18n="adClose">關閉廣告示範位</button></div>
-    <p data-i18n="adBody">呢度係本機示範位，未接 AdSense、冇追蹤腳本、唔會收集資料。廣告唔會出現喺掃描、結果或警告附近。</p>
-  </aside>
 </main>
 <footer data-i18n="footer">掃前停一停 HoldTheScan · 本機私隱優先 · 公開試點版（未部署網站）</footer>
 
@@ -211,7 +222,7 @@
 <!-- update-check:start -->
 <script>
 (function(){try{
-var CUR="1.0.2",REPO="matthewksc1219/qr-safety-check",REMOTE=0;
+var CUR="1.0.3",REPO="matthewksc1219/qr-safety-check",REMOTE=0;
 var K="uc2_"+REPO.replace(/\W/g,"_");
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
 function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}

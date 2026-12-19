@@ -3,8 +3,9 @@
 const $=id=>document.getElementById(id);
 const core=window.QrSafetyCore;
 const prefsKey='qrSafetyPrefs.v1', historyKey='qrSafetyHistory.v1';
-let prefs={lang:'zh-Hant',mode:'general',font:'normal',theme:'light',motion:false,history:false,focus:false,adClosed:false,entitlement:'free'};
+let prefs={lang:'zh-Hant',mode:'general',font:'normal',theme:'light',motion:false,history:false,focus:false};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem(prefsKey)||'{}'));}catch(e){}
+delete prefs.adClosed;delete prefs.entitlement;
 let current=null,revealed=false,batchResults=[],stream=null,scanTimer=null,detector=null,installPrompt=null,lastQr=null;
 const t=k=>(window.QrSafetyI18n[prefs.lang]||window.QrSafetyI18n['zh-Hant'])[k]||window.QrSafetyI18n['zh-Hant'][k]||k;
 function savePrefs(){try{localStorage.setItem(prefsKey,JSON.stringify(prefs));}catch(e){}}
@@ -14,7 +15,7 @@ function applyPrefs(){
   document.documentElement.dataset.theme=prefs.theme;
   document.documentElement.dataset.motion=prefs.motion?'reduce':'auto';
   document.body.dataset.mode=prefs.mode;
-  $('langSelect').value=prefs.lang;$('fontSelect').value=prefs.font;$('themeSelect').value=prefs.theme;$('motionToggle').checked=!!prefs.motion;$('historyToggle').checked=!!prefs.history;$('focusToggle').checked=!!prefs.focus;$('entitlementSelect').value=prefs.entitlement||'free';updateAdVisibility();
+  $('langSelect').value=prefs.lang;$('fontSelect').value=prefs.font;$('themeSelect').value=prefs.theme;$('motionToggle').checked=!!prefs.motion;$('historyToggle').checked=!!prefs.history;$('focusToggle').checked=!!prefs.focus;document.body.dataset.focus=prefs.focus?'on':'off';
   $('modeGeneral').classList.toggle('active',prefs.mode==='general');$('modeAdvanced').classList.toggle('active',prefs.mode==='advanced');
   document.title=t('appName');
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
@@ -29,13 +30,7 @@ $('langSelect').addEventListener('change',e=>{prefs.lang=e.target.value;savePref
 $('fontSelect').addEventListener('change',e=>{prefs.font=e.target.value;savePrefs();applyPrefs();});
 $('themeSelect').addEventListener('change',e=>{prefs.theme=e.target.value;savePrefs();applyPrefs();});
 $('motionToggle').addEventListener('change',e=>{prefs.motion=e.target.checked;savePrefs();applyPrefs();});
-function updateAdVisibility(){
-  const hide=prefs.adClosed||prefs.entitlement==='paid-demo'||prefs.focus||prefs.motion||prefs.font==='xlarge'||prefs.font==='large'||prefs.theme==='contrast';
-  $('adSlot').classList.toggle('hidden',!!hide);
-}
 $('focusToggle').addEventListener('change',e=>{prefs.focus=e.target.checked;savePrefs();applyPrefs();});
-$('entitlementSelect').addEventListener('change',e=>{prefs.entitlement=e.target.value;savePrefs();applyPrefs();});
-$('adCloseBtn').addEventListener('click',()=>{prefs.adClosed=true;savePrefs();updateAdVisibility();});
 $('modeGeneral').addEventListener('click',()=>{prefs.mode='general';savePrefs();applyPrefs();});
 $('modeAdvanced').addEventListener('click',()=>{prefs.mode='advanced';savePrefs();applyPrefs();});
 

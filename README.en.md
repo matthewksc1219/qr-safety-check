@@ -1,6 +1,6 @@
 # HoldTheScan
 
-Pause after scanning: see the real main domain, full content and risk reasons in large text. Links never open automatically. A pure front-end PWA that works on-device — no account, tracking or backend (free edition has a local demo ad slot only).
+Pause after scanning: see the real main domain, full content and risk reasons in large text. Links never open automatically. A pure front-end PWA that works on-device — no account, ads, tracking or backend — free for everyone, with all features included.
 
 ## Features
 - Camera QR scanning (BarcodeDetector first, local jsQR fallback for iPhone Safari), photo/screenshot decoding, paste-to-check
@@ -26,8 +26,10 @@ python3 tests/browser_test.py
 python3 scripts/automate.py
 ```
 
-Status: v1.0.2 public pilot build; the GitHub repository is public, but no website is deployed, no real ads are connected and no payment is taken. See docs/BRAND_NAME_ICON.md for the quick name check (not legal advice).
+## Ad-free edition
 
-## Ads and paid edition (architecture)
+Ad-free, free of charge, and open for everyone to use.
 
-The free edition reserves a fixed-height “Advertisement (demo slot)” after the help area only — never near scanning, results, the main domain, warnings or confirmation dialogs. It can be closed and remembered, and hides automatically in large-text, high-contrast, reduced-motion and focus/low-stimulation modes. No AdSense, publisher ID or tracking scripts are connected. The paid ad-free switch is a local demo entitlement only, with no payment connected; real ads and charging require Kenny’s application, approval and business/tax setup first.
+This app is fully ad-free: no ad slots, no advertising or tracking scripts, and no paywall. Everyone can use all General and Advanced mode features free of charge.
+
+Status: v1.0.3 public pilot build; the GitHub repository is public, but no website is deployed and no payment is taken. See docs/BRAND_NAME_ICON.md for the quick name check (not legal advice).

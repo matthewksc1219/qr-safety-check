@@ -4,7 +4,7 @@ import argparse, hashlib, json, re, subprocess, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = '1.0.2'
+VERSION = '1.0.3'
 SECRET_PATTERNS = [
     r'-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----',
     r'\bsk-[A-Za-z0-9]{20,}\b', r'\bghp_[A-Za-z0-9]{20,}\b', r'\bgithub_pat_[A-Za-z0-9_]{20,}\b',
@@ -81,7 +81,7 @@ def main():
 - ZIP：dist/{zip_path.name}（{zip_path.stat().st_size} bytes）
 - ZIP SHA-256：{zip_sha}
 - 未驗：真機相機（iPhone Safari / Android Chrome）、朗讀質素、PWA 安裝真機、正式商標查核。
-- 狀態：公開試點版（GitHub 倉庫公開）；網站未部署、未接真廣告、未收款。
+- 狀態：公開試點版（GitHub 倉庫公開）；網站未部署；冇廣告版，任何人免費使用全部功能，未收款。
 """
     (dist / 'automate-report.md').write_text(report, encoding='utf-8')
     print(report)

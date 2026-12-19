@@ -1,10 +1,10 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "released": "2026-12-19",
   "url": "https://github.com/matthewksc1219/qr-safety-check",
   "notes": {
-    "zh-Hant": "加入新版本提示：發現更新會溫和提醒，可稍後或跳過。",
-    "zh-Hans": "加入新版本提示：发现更新会温和提醒，可稍后或跳过。",
-    "en": "Adds gentle update notifications with remind-later and skip options."
+    "zh-Hant": "改為冇廣告版：移除廣告位同付費切換，任何人都可以免費使用全部功能。",
+    "zh-Hans": "改为无广告版：移除广告位和付费切换，任何人都可以免费使用全部功能。",
+    "en": "Now fully ad-free: the ad slot and paid switch are removed; everyone can use all features free."
   }
 }

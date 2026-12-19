@@ -1,0 +1,239 @@
+{
+  "name": "掃前停一停 HoldTheScan",
+  "version": "1.0.3",
+  "zip": "HoldTheScan-v1.0.3.zip",
+  "zip_sha256": "ab785239f0707c46990cc286143564aa34e0683aef5e10eaa416260c44ed2637",
+  "zip_bytes": 2118356,
+  "files": [
+    {
+      "path": ".github/workflows/test.yml",
+      "bytes": 391,
+      "sha256": "82647111264b214253a83f6f9fe1f1835eb99f6268fde34e2e1fb31a7c7b5610"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 105,
+      "sha256": "755e3c26cb8d874c8f4941253f89a86975877368d335d6a12deab66508603881"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 2694,
+      "sha256": "d74e15c65072a745b19e221c5a7696e2c617258655f4751fd17c949ffccf89a2"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1062,
+      "sha256": "f650ae2b853a715d576484d2f3be21d402eda2c73cfeac779a19001d90083f42"
+    },
+    {
+      "path": "README.en.md",
+      "bytes": 2029,
+      "sha256": "a0bf183736c87e21015755c3df56b6a488d43b8d6c4fce8e08627f0e04ca5db7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2265,
+      "sha256": "52bdcedcb78b40611fe849148a266f7b1b843da15dc77d0a84e06f24dec8679b"
+    },
+    {
+      "path": "README.zh-CN.md",
+      "bytes": 1909,
+      "sha256": "66d65ef3e1052d5d8a9ff5553e6c942fe1ced10e3509de8b95c3e050c8d568c4"
+    },
+    {
+      "path": "assets/brand/BRAND.md",
+      "bytes": 497,
+      "sha256": "bd129a9f70fe987f7327640d875c14c7ee67ceea0d69f519fb1e5b50b9b310b3"
+    },
+    {
+      "path": "assets/brand/icon-192.png",
+      "bytes": 10733,
+      "sha256": "6ff78944032c2d439dff276e1c6527c2c31b1059cb8b374b41e0019ddf83fb1e"
+    },
+    {
+      "path": "assets/brand/icon-512.png",
+      "bytes": 31790,
+      "sha256": "98a239c4d2e7b089baf68797b6c1a2107f7311ac90dfadf06cdcc246f3dc6e7c"
+    },
+    {
+      "path": "assets/brand/icon-64.png",
+      "bytes": 3416,
+      "sha256": "f91e78fae259b1a0989c9c73eafb6a5115ae78ac0f9e0fdf360ebc72a983449a"
+    },
+    {
+      "path": "assets/brand/icon.svg",
+      "bytes": 1278,
+      "sha256": "575218938e718b588ff890249e99b89ba1715de54a01f18c01173b00b48b6f29"
+    },
+    {
+      "path": "assets/icon-192.png",
+      "bytes": 1108,
+      "sha256": "3b2075a7bf58739b5e6555faab24e2697fbda4d2a54b10db67b7baf61e12ca57"
+    },
+    {
+      "path": "assets/icon-512.png",
+      "bytes": 3025,
+      "sha256": "beba9a9a3d44398345cd6b7e1bb80f54df1d63e95a9522798ffc402c87c81a8b"
+    },
+    {
+      "path": "assets/icon.svg",
+      "bytes": 929,
+      "sha256": "5331cdaa7e48128bf4b459db3ae40eca885fed83c1755fe28a233c68c9df5946"
+    },
+    {
+      "path": "css/app.css",
+      "bytes": 9503,
+      "sha256": "c6adf4bd152abebf1beb03d858739d3676b49a981e3a434b90dd7f015e148f72"
+    },
+    {
+      "path": "docs/BRAND_NAME_ICON.md",
+      "bytes": 2323,
+      "sha256": "f16a00d0d5195f8e4859fbedbbe126de6ad6c3ad05ab1f93210f6ada1c8a04a6"
+    },
+    {
+      "path": "docs/PLATFORM_RECOMMENDATION.md",
+      "bytes": 1288,
+      "sha256": "7e52f3b3d41cdee496408404cc02320bfaf402a733b4178ee6fa64f4fdafc29d"
+    },
+    {
+      "path": "docs/PRIVACY_LICENSE.en.md",
+      "bytes": 2069,
+      "sha256": "1f57ef2d1ba567196a3ff7fa71f5a4f0e3095a0f39121d627f03c5c4583d613c"
+    },
+    {
+      "path": "docs/PRIVACY_LICENSE.md",
+      "bytes": 2453,
+      "sha256": "d2898cc235a6bbac94b3f90cc9c6e608e232b3cf2021bb886655c88edee0b804"
+    },
+    {
+      "path": "docs/PRIVACY_LICENSE.zh-CN.md",
+      "bytes": 1946,
+      "sha256": "f0cad9ac3c7f6f9a1a8b0d9236ca439158a08cd35d5dec712ab7543df068c76e"
+    },
+    {
+      "path": "docs/PRODUCT_COMPARISON.md",
+      "bytes": 1789,
+      "sha256": "7e00ef1f8997a7d38f4d637c9bdb6eb667c131b1eff2f7f54a45dd67fa2c1cc5"
+    },
+    {
+      "path": "docs/RESEARCH_AND_BUILD_PLAN.md",
+      "bytes": 14244,
+      "sha256": "389062509550c463db2ade7af32a0f0858e3b3d022c3ddb102c9d68ee0b61189"
+    },
+    {
+      "path": "docs/USER_MANUAL.en.md",
+      "bytes": 1690,
+      "sha256": "0bc184fc3a06db490be90efdb0c1521c36e792a272d16d563fbb3d8f0cee7905"
+    },
+    {
+      "path": "docs/USER_MANUAL.md",
+      "bytes": 1538,
+      "sha256": "763aa7560df2a42043cb743d67a85613d4d8710fc113803a7ccfd09b3fa07eea"
+    },
+    {
+      "path": "docs/USER_MANUAL.zh-CN.md",
+      "bytes": 1556,
+      "sha256": "9029e7df09b2cd551d4281fdc4ecbba59019bf366cb1e7aff249a9470cb35354"
+    },
+    {
+      "path": "docs/browser-test-results.json",
+      "bytes": 1491,
+      "sha256": "0d2c14a08b2bdf8ebf9c4e30bdb7f388e3a2c8619a93581d7f0dc8739683615a"
+    },
+    {
+      "path": "docs/screenshots/desktop-general.png",
+      "bytes": 359918,
+      "sha256": "e279be1c1555b7b3da826872c08eca410f1fd92dd011a70766e89c8192126e1d"
+    },
+    {
+      "path": "docs/screenshots/mobile-advanced-contrast.png",
+      "bytes": 428123,
+      "sha256": "150205355a14863281f798f568237e4c6abcf3a93b0118c6ecf100f1ef9f5238"
+    },
+    {
+      "path": "docs/screenshots/mobile-general.png",
+      "bytes": 343518,
+      "sha256": "e97dad5d3ec0dcdb3d5f4f381a0b123506735809574a82d3a7dd07d85f05dfe9"
+    },
+    {
+      "path": "docs/screenshots/mobile-result.png",
+      "bytes": 517944,
+      "sha256": "ce2000738ef2c5e24f5308d03b1a4e3bf9603223352ab84d6c4ba78b91a1d537"
+    },
+    {
+      "path": "docs/screenshots/tablet-general.png",
+      "bytes": 348093,
+      "sha256": "14481a1a4d613752e37e39649ae7a11d0f46ad586f733c9c6f0e86c99cfc1409"
+    },
+    {
+      "path": "index.html",
+      "bytes": 19073,
+      "sha256": "822bff5c23682bca9431d95798374fdbb0bc4ec7829f019ea38cd3801d299b87"
+    },
+    {
+      "path": "js/app.js",
+      "bytes": 19363,
+      "sha256": "c09df6841b477417c55f90015e98109c2235d69b50771b95d1fdd0fceb270860"
+    },
+    {
+      "path": "js/core.js",
+      "bytes": 12093,
+      "sha256": "9fdecb5328eee8001c700da8d54985f6c544f7726b2e9c8ffab32137f2beefff"
+    },
+    {
+      "path": "js/i18n.js",
+      "bytes": 28115,
+      "sha256": "6e3166f032ef111e17d6091cf658f50b4671a101317df352a662bed40954b550"
+    },
+    {
+      "path": "js/vendor/jsQR-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "path": "js/vendor/jsQR.js",
+      "bytes": 256885,
+      "sha256": "bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859"
+    },
+    {
+      "path": "js/vendor/qrcode.js",
+      "bytes": 56694,
+      "sha256": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c"
+    },
+    {
+      "path": "js/vendor/qrcode_UTF8.js",
+      "bytes": 793,
+      "sha256": "e522d64003b332e29271fdce4993ed3ae2934c8947f41654bd324ddcfa2de301"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 583,
+      "sha256": "f1c0202e36d2579051da53bd59a85496d7614af6cec783f5038526fe54789642"
+    },
+    {
+      "path": "scripts/automate.py",
+      "bytes": 3890,
+      "sha256": "39150eb3e16c8290cfc03002a7e7cd3e95fbcf92bb2859e7e05fe8f2d38db19f"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 1035,
+      "sha256": "eaac6430d2f9344ef737818bad86198ef40dd98831c261404488ed03853ede04"
+    },
+    {
+      "path": "tests/browser_test.py",
+      "bytes": 6576,
+      "sha256": "09abf1b3948e2b5000c2f17b9fc27c89451d7c469a1a4978b2a2014d085a6d85"
+    },
+    {
+      "path": "tests/run-tests.js",
+      "bytes": 8259,
+      "sha256": "5b9cc225ac307d30178adc7e53040a1928b8163c89b57a27716063cb4c6f8a67"
+    },
+    {
+      "path": "version.json",
+      "bytes": 477,
+      "sha256": "3d71868d9edcd411754a870b2908f2aa8149e2c07bf31cb6f643368ba1dd411c"
+    }
+  ]
+}

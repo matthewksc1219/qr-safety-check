@@ -88,5 +88,13 @@ test('no external runtime URLs in app code',()=>{
     urls.forEach(u=>assert.ok(allowed.some(a=>u.startsWith(a))||u.includes('example'),f+' external '+u));
   }
 });
+test('ad-free edition: no ad slot / ad network / paid ad-free switch in app code',()=>{
+  const files=['index.html','js/app.js','js/i18n.js','css/app.css'];
+  const banned=/adsense|adSlot|ad-slot|adCloseBtn|entitlementSelect|paid-demo|示範位|示范位|去廣告|去广告/i;
+  for(const f of files){
+    const text=fs.readFileSync(path.join(root,f),'utf8');
+    assert.ok(!banned.test(text),f+' still contains ad/paywall code');
+  }
+});
 console.log('\n'+passed+' passed, '+failed+' failed');
 process.exit(failed?1:0);

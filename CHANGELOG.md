@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.3 — 2026-12-19
+- Kenny 定案改為**冇廣告版**、任何人都可以用：移除廣告示範位 UI／CSS／三語字串、付費去廣告 entitlement 切換同相關偏好；進階模式同全部功能免費開放、冇付費牆。專注／低刺激模式保留，改為停動畫同卡片陰影。README／私隱／手冊三語同產品文件同步改冇廣告版聲明；測試改為斷言冇廣告位／AdSense／去廣告開關。
+
 ## 1.0.2 — 2026-12-19
 - Kenny 決定中文名「掃前停一停」保留、英文名改定 **HoldTheScan**（原 QR Shield 已有同類產品、撞名風險高）：介面三語、title/meta、manifest、列印卡、README／手冊／私隱／品牌文件、圖示標題、打包 ZIP 名全面更新；Service Worker 快取版本更新。
 - 6 個英文候選快速撞名查核（HoldTheScan／PausePoint／ScanPause／BeforeYouTap／PauseBeforeTap／LookBeforeYouScan）記錄於 docs/BRAND_NAME_ICON.md（非法律意見）；未註冊域名／社交帳號，正式推廣前須正式商標查核。

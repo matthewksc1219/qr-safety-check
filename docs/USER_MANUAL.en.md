@@ -19,6 +19,6 @@ General mode uses large text and buttons. Advanced mode adds URL breakdown, batc
 ## Important limits
 This tool only inspects the text written in the QR code. It does not follow redirects or fetch websites and cannot prove safety. “No obvious warning signs” is not a guarantee. Before paying, signing in or entering a password, verify through known official channels. Take special care with sign-in and payment QR codes.
 
-## Demo ad slot and edition
+## Ad-free edition
 
-The free edition shows a clearly labelled demo ad slot at the bottom. No real ads or tracking are connected, and it never appears near scanning or results. Closing it is remembered. Large text, high contrast, reduced motion and focus mode hide it automatically. The paid ad-free option in display settings is a demo switch only, with no payment connected.
+This app has no ads, no tracking and no paywall. Everyone can use all General and Advanced mode features free of charge.

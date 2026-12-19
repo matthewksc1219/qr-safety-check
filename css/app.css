@@ -36,10 +36,8 @@ body[data-mode="general"] .advanced-only{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{body>*{display:none!important}.print-card{display:block!important;text-align:center;padding:40px}.print-card svg{width:70mm;height:70mm}.print-card pre{border:0;background:#fff}}
 
-.ad-slot{height:190px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--surface) 0 18px,var(--surface2) 18px 36px);border:3px dashed var(--muted);border-radius:14px;padding:20px 24px;color:var(--muted)}
-.ad-head{display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
-.ad-close{border:2px solid var(--muted);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 16px;min-height:52px;font:inherit;font-weight:750;cursor:pointer}
-.ad-slot p{max-width:760px}
+body[data-focus="on"] *{transition:none!important;animation:none!important}
+body[data-focus="on"] .card{box-shadow:none}
 select,input,textarea{max-width:100%;min-width:0}
 .form-grid label{min-width:0}
 .settings{max-width:100%}
