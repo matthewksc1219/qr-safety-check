@@ -8,7 +8,7 @@
 - No AI Agent Key is included, so untrusted QR content is never sent to a third party.
 
 ## Licence
-MIT License; see LICENSE in the repository root. The name “QR Shield” has had a quick web check only (not legal advice; see docs/BRAND_NAME_ICON.md). Other QR-safety products already use “QR Shield”, so a formal trademark check is needed before commercial promotion. “QR Code” is a registered trademark of DENSO WAVE INCORPORATED.
+MIT License; see LICENSE in the repository root. The name “HoldTheScan” has had a quick web check only (not legal advice; see docs/BRAND_NAME_ICON.md). A quick search found no same-named QR-safety product, but a formal trademark check is still needed before commercial promotion. “QR Code” is a registered trademark of DENSO WAVE INCORPORATED.
 
 ## Third-party libraries (bundled locally, no CDN)
 - jsQR 1.4.0 — Apache License 2.0; full text in js/vendor/jsQR-LICENSE.txt. Checked: no network calls.

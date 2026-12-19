@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-19
+- Kenny 決定中文名「掃前停一停」保留、英文名改定 **HoldTheScan**（原 QR Shield 已有同類產品、撞名風險高）：介面三語、title/meta、manifest、列印卡、README／手冊／私隱／品牌文件、圖示標題、打包 ZIP 名全面更新；Service Worker 快取版本更新。
+- 6 個英文候選快速撞名查核（HoldTheScan／PausePoint／ScanPause／BeforeYouTap／PauseBeforeTap／LookBeforeYouScan）記錄於 docs/BRAND_NAME_ICON.md（非法律意見）；未註冊域名／社交帳號，正式推廣前須正式商標查核。
+- 平台定案：只上 GitHub、唔放 Cloudflare、唔部署住本地試用。
+
 ## 1.0.1 — 2026-12-19
 - Kenny 正式定名「掃前停一停 QR Shield」（簡體：扫前停一停 QR Shield；英文：QR Shield），全面取代 QR安心掃／QR Safety Check 工作名：介面三語、title/meta、manifest、列印卡、README／手冊／私隱／品牌文件、打包報告。
 - 快速撞名查核：中文短語未見同名產品；英文「QR Shield」已有同類產品及域名使用，風險已記錄於 docs/BRAND_NAME_ICON.md（非法律意見），未註冊域名／社交帳號。

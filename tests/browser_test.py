@@ -33,7 +33,7 @@ def main():
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.on('request', lambda r: requests.append(r.url))
             page.goto(url, wait_until='networkidle')
-            check(f'{label} title', 'QR' in page.title())
+            check(f'{label} title', 'HoldTheScan' in page.title())
             overflow = page.evaluate('document.documentElement.scrollWidth > document.documentElement.clientWidth + 1')
             check(f'{label} no horizontal overflow', not overflow)
             page.screenshot(path=str(SHOTS / f'{label}-general.png'), full_page=True)
@@ -45,9 +45,9 @@ def main():
                 page.screenshot(path=str(SHOTS / 'mobile-result.png'), full_page=True)
                 # language switch
                 page.select_option('#langSelect', 'en')
-                check('english switch', 'QR Shield' in page.inner_text('h1'))
+                check('english switch', 'HoldTheScan' in page.inner_text('h1'))
                 page.select_option('#langSelect', 'zh-Hans')
-                check('simplified switch', '扫前停一停 QR Shield' in page.inner_text('h1'))
+                check('simplified switch', '扫前停一停 HoldTheScan' in page.inner_text('h1'))
                 page.select_option('#langSelect', 'zh-Hant')
                 # advanced + batch
                 page.click('#modeAdvanced')
@@ -104,7 +104,7 @@ def main():
                 ctx = page.context
                 ctx.set_offline(True)
                 page.reload(wait_until='domcontentloaded')
-                check('offline reload renders', 'QR' in page.inner_text('h1'))
+                check('offline reload renders', '掃前停一停' in page.inner_text('h1'))
                 ctx.set_offline(False)
             page.close()
         browser.close()

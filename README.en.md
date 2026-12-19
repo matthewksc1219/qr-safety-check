@@ -1,4 +1,4 @@
-# QR Shield
+# HoldTheScan
 
 Pause after scanning: see the real main domain, full content and risk reasons in large text. Links never open automatically. A pure front-end PWA that works on-device — no account, tracking or backend (free edition has a local demo ad slot only).
 
@@ -26,7 +26,7 @@ python3 tests/browser_test.py
 python3 scripts/automate.py
 ```
 
-Status: v1.0.1 public pilot build; the GitHub repository is public, but no website is deployed, no real ads are connected and no payment is taken. See docs/BRAND_NAME_ICON.md for the quick name check (not legal advice).
+Status: v1.0.2 public pilot build; the GitHub repository is public, but no website is deployed, no real ads are connected and no payment is taken. See docs/BRAND_NAME_ICON.md for the quick name check (not legal advice).
 
 ## Ads and paid edition (architecture)
 

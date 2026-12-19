@@ -8,7 +8,7 @@
 - 不加入 AI Agent Key，避免不可信 QR 内容送去第三方。
 
 ## 授权
-本程式 MIT License，见根目录 LICENSE。产品名「扫前停一停 QR Shield」已做快速网上查核（非法律意见，见 docs/BRAND_NAME_ICON.md）；英文「QR Shield」已有同类产品使用，正式商业推广前须再做商标查核。「QR Code」为 DENSO WAVE INCORPORATED 注册商标。
+本程式 MIT License，见根目录 LICENSE。产品名「扫前停一停 HoldTheScan」已做快速网上查核（非法律意见，见 docs/BRAND_NAME_ICON.md）；英文名 HoldTheScan 快速搜索未见同名同类产品，正式商业推广前仍须再做正式商标查核。「QR Code」为 DENSO WAVE INCORPORATED 注册商标。
 
 ## 第三方库（本机打包，不靠 CDN）
 - jsQR 1.4.0 — Apache License 2.0，全文见 js/vendor/jsQR-LICENSE.txt；已检查无网络呼叫。

@@ -52,7 +52,7 @@ test('generate-decode roundtrip (URL + Chinese + Wi-Fi)',()=>{
   vm.runInContext(fs.readFileSync(path.join(root,'js/vendor/qrcode.js'),'utf8'),sandbox);
   vm.runInContext(fs.readFileSync(path.join(root,'js/vendor/qrcode_UTF8.js'),'utf8'),sandbox);
   vm.runInContext(fs.readFileSync(path.join(root,'js/vendor/jsQR.js'),'utf8'),sandbox);
-  for(const payload of ['https://www.gov.hk/tc/','繁體中文 掃前停一停 QR Shield','WIFI:T:WPA;S:Home;P:secret123;;']){
+  for(const payload of ['https://www.gov.hk/tc/','繁體中文 掃前停一停 HoldTheScan','WIFI:T:WPA;S:Home;P:secret123;;']){
     const qr=sandbox.qrcode(0,'M');qr.addData(payload);qr.make();
     const n=qr.getModuleCount(),cell=8,margin=4,size=(n+margin*2)*cell;
     const data=new Uint8ClampedArray(size*size*4);

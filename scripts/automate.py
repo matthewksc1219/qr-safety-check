@@ -4,7 +4,7 @@ import argparse, hashlib, json, re, subprocess, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 SECRET_PATTERNS = [
     r'-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----',
     r'\bsk-[A-Za-z0-9]{20,}\b', r'\bghp_[A-Za-z0-9]{20,}\b', r'\bgithub_pat_[A-Za-z0-9_]{20,}\b',
@@ -61,19 +61,19 @@ def main():
     print(f'✓ secret scan clean ({len(files)} files)')
     dist = ROOT / 'dist'
     dist.mkdir(exist_ok=True)
-    zip_path = dist / f'QRShield-v{VERSION}.zip'
+    zip_path = dist / f'HoldTheScan-v{VERSION}.zip'
     manifest_files = []
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
         for rel in files:
             data = (ROOT / rel).read_bytes()
-            z.writestr(f'QRShield-v{VERSION}/' + rel.as_posix(), data)
+            z.writestr(f'HoldTheScan-v{VERSION}/' + rel.as_posix(), data)
             manifest_files.append({'path': rel.as_posix(), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
     zip_sha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
     (dist / (zip_path.name + '.sha256')).write_text(f'{zip_sha}  {zip_path.name}\n', encoding='utf-8')
-    manifest = {'name': '掃前停一停 QR Shield', 'version': VERSION, 'zip': zip_path.name, 'zip_sha256': zip_sha,
+    manifest = {'name': '掃前停一停 HoldTheScan', 'version': VERSION, 'zip': zip_path.name, 'zip_sha256': zip_sha,
                 'zip_bytes': zip_path.stat().st_size, 'files': manifest_files}
     (dist / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
-    report = f"""# 掃前停一停 QR Shield v{VERSION} 合併報告
+    report = f"""# 掃前停一停 HoldTheScan v{VERSION} 合併報告
 
 - Node 測試：{node_out.strip().splitlines()[-1] if node_out.strip() else 'n/a'}
 - 瀏覽器測試：{browser_out.strip().splitlines()[-1] if browser_out.strip() else 'skipped'}
