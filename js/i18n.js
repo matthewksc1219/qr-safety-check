@@ -2,7 +2,7 @@
 'use strict';
 const I18N={
 'zh-Hant':{
-appName:'QR 防騙檢查',tagline:'掃描後先停一停，睇清去邊度，先決定開唔開。',privacyBadge:'本機處理 · 不自動開啟 · 不追蹤',
+appName:'QR安心掃',tagline:'掃描後先停一停，睇清去邊度，先決定開唔開。',privacyBadge:'本機處理 · 不自動開啟 · 不追蹤',
 general:'一般模式',advanced:'進階模式',language:'語言',settings:'顯示設定',fontSize:'字體大小',fontNormal:'標準',fontLarge:'大字',fontXLarge:'特大字',
 theme:'顯示主題',themeLight:'淺色',themeDark:'深色',themeContrast:'高對比',reduceMotion:'減少動畫',install:'安裝到裝置',
 scanTitle:'掃 QR 檢查',scanDesc:'用相機或相片讀取 QR。讀到內容後會即刻停低，唔會自動開連結。',startCamera:'開啟相機掃描',stopCamera:'停止相機',chooseImage:'揀相片／截圖',
@@ -20,14 +20,14 @@ batchTitle:'批量檢查',batchDesc:'每行貼一條網址或 QR 內容，最多
 historyTitle:'本機歷史',historyDesc:'預設不保存。開啟後只存喺呢部裝置，可隨時清除。',historyEnable:'保存檢查歷史（只存本機）',historyClear:'清除全部歷史',historyEmpty:'未有歷史紀錄。',historySaved:'已保存到本機歷史。',
 rulesTitle:'風險規則說明',rulesDesc:'本工具只檢查 QR 寫住嘅文字結構，唔會跟隨轉址、唔會抓取網站，亦不能證明網站安全。短網址嘅最終目的地、網站內容變化同警方記錄，要用官方渠道核查。',rulesVersion:'規則版本',
 aboutTitle:'私隱與限制',aboutBody:'無帳號、無追蹤、無後端；免費版只有本機廣告示範位，未接真廣告。相機、相片同 QR 內容只喺裝置本機處理；唔會自動外傳或跟隨轉址。偏好只存 localStorage。唔加入 AI Agent Key，避免把不可信 QR 內容送去第三方。',
-footer:'QR 防騙檢查 · 本機私隱優先 · 未公開試點版',skip:'跳到主要內容',resultReady:'檢查完成',offlineReady:'已可離線使用',online:'已連線',offline:'離線模式',
+footer:'QR安心掃 · 本機私隱優先 · 未公開試點版',skip:'跳到主要內容',resultReady:'檢查完成',offlineReady:'已可離線使用',online:'已連線',offline:'離線模式',
 type_url:'網站連結',type_text:'純文字',type_wifi:'Wi-Fi 網絡',type_phone:'電話',type_sms:'SMS 短訊',type_email:'電郵',type_contact:'聯絡人',type_calendar:'日曆活動',type_location:'地點',type_login:'登入／驗證',type_payment:'付款',type_dangerous:'危險指令',type_other_scheme:'其他應用程式連結',type_empty:'空白內容',
 finding_empty:'內容係空白，無法判斷。',finding_invalidUrl:'網址格式唔完整或唔正確。',finding_http:'使用未加密 HTTP，資料傳送較容易被截看。',finding_credentials:'網址內藏帳戶資料，@ 前面嘅字眼可能用嚟扮真網站；真正主機喺 @ 後面。',finding_ipHost:'主機係 IP 地址而非機構域名，好可疑。',finding_punycode:'域名含 punycode（xn--），可能用相似文字扮熟悉品牌。',finding_unicodeHost:'域名含非英文文字，請逐字核對有冇扮熟悉品牌。',finding_shortener:'呢個係短網址／轉址服務，睇唔到最後會去邊度。',finding_oddPort:'使用非標準端口，唔係一般公眾網站常見做法。',finding_deepSubdomain:'子域名好長，真正主域名可能被推到畫面外。',finding_longUrl:'網址好長，可能藏有追蹤或轉址資料。',finding_encoded:'網址有大量編碼字元，內容唔透明。',finding_download:'連結指向可下載檔案，唔好隨便下載或安裝。',finding_nestedRedirect:'查詢參數入面藏有另一條網址，可能再轉去其他網站。',finding_urgency:'內容有催促、獎品、包裹或帳戶異常字眼，常見於詐騙話術。',finding_brandImpersonation:'內容出現熟悉機構／品牌字眼，但主域名唔係已知官方域名，可能係仿冒。',finding_sensitiveSubdomain:'登入／付款／保安字眼出現喺子域名或路徑，唔代表係官方網站。',finding_manyHyphens:'域名有好多連字號，常見於仿冒網站。',finding_lookalike:'域名似用數字或相似字母扮熟悉品牌。',finding_dangerousScheme:'呢個唔係一般網頁連結，可能執行指令或開啟本機內容，已阻止開啟。',finding_otherScheme:'呢個連結會嘗試開啟其他應用程式，唔會自動執行。',finding_wifiJoin:'呢個 QR 會建議加入 Wi-Fi 網絡；唔好加入來歷不明嘅網絡。',finding_openWifi:'呢個 Wi-Fi 無密碼或保安較弱，資料可能被截看。',finding_phoneAction:'呢個 QR 含電話號碼，唔會自動撥打。',finding_smsAction:'呢個 QR 含短訊內容，唔會自動傳送；留意收費短訊。',finding_emailAction:'呢個 QR 含電郵資料，唔會自動傳送。',finding_loginQr:'呢個可能係登入／驗證 QR；掃描來歷不明登入碼，可能俾人入你帳戶。',finding_paymentQr:'呢個可能係付款 QR；付款前必須核對收款人同金額，唔好掃來歷不明付款碼。',finding_contactAction:'呢個 QR 含聯絡人資料，儲存前先核對。',finding_calendarAction:'呢個 QR 含日曆活動，加入前先核對日期同地點。',finding_locationAction:'呢個 QR 含地點資料，唔會自動開啟地圖。',finding_loginPage:'內容提及登入／驗證；唔好喺未核實網站輸入密碼或驗證碼。',
 ruleShortener:'短網址',ruleShortenerDesc:'睇唔到最終目的地，轉址亦可能日後改變。',ruleDomain:'仿冒域名',ruleDomainDesc:'逐字睇真正主域名，子域名同路徑可以任意寫。',ruleCredentials:'@ 混淆',ruleCredentialsDesc:'@ 前面唔係真正主機，真正網站喺 @ 後面。',ruleIpPuny:'IP／punycode',ruleIpPunyDesc:'IP 主機或 xn-- 域名要特別小心。',ruleScheme:'危險協定',ruleSchemeDesc:'javascript、data、file 等唔係一般網頁，直接阻止開啟。',ruleDownload:'下載／安裝',ruleDownloadDesc:'APK、EXE、描述檔等檔案唔好隨便下載安裝。',
-batchLevel:'等級',batchType:'類型',batchDomain:'主域名',batchFindings:'警告',printTitle:'QR 卡',printNote:'掃描前請核對內容；如有懷疑，先用 QR 防騙檢查。',adLabel:'廣告（示範位）',adBody:'呢度係本機示範位，未接 AdSense、冇追蹤腳本、唔會收集資料。廣告唔會出現喺掃描、結果或警告附近。',adClose:'關閉廣告示範位',entitlement:'版本',entitlementFree:'免費版（示範廣告位）',entitlementPaidDemo:'付費去廣告（示範切換，未接付款）',entitlementNote:'付費狀態只存呢部裝置；示範切換唔代表已購買。真付款日後先接。',focusMode:'專注／低刺激模式（自動隱藏廣告）'
+batchLevel:'等級',batchType:'類型',batchDomain:'主域名',batchFindings:'警告',printTitle:'QR 卡',printNote:'掃描前請核對內容；如有懷疑，先用 QR安心掃。',adLabel:'廣告（示範位）',adBody:'呢度係本機示範位，未接 AdSense、冇追蹤腳本、唔會收集資料。廣告唔會出現喺掃描、結果或警告附近。',adClose:'關閉廣告示範位',entitlement:'版本',entitlementFree:'免費版（示範廣告位）',entitlementPaidDemo:'付費去廣告（示範切換，未接付款）',entitlementNote:'付費狀態只存呢部裝置；示範切換唔代表已購買。真付款日後先接。',focusMode:'專注／低刺激模式（自動隱藏廣告）'
 },
 'zh-Hans':{
-appName:'QR 防骗检查',tagline:'扫描后先停一停，看清去哪里，再决定开不开。',privacyBadge:'本机处理 · 不自动开启 · 不追踪',
+appName:'QR安心扫',tagline:'扫描后先停一停，看清去哪里，再决定开不开。',privacyBadge:'本机处理 · 不自动开启 · 不追踪',
 general:'一般模式',advanced:'进阶模式',language:'语言',settings:'显示设置',fontSize:'字体大小',fontNormal:'标准',fontLarge:'大字',fontXLarge:'特大字',
 theme:'显示主题',themeLight:'浅色',themeDark:'深色',themeContrast:'高对比',reduceMotion:'减少动画',install:'安装到设备',
 scanTitle:'扫 QR 检查',scanDesc:'用相机或照片读取 QR。读到内容后会立即停下，不会自动打开链接。',startCamera:'开启相机扫描',stopCamera:'停止相机',chooseImage:'选择照片／截图',
