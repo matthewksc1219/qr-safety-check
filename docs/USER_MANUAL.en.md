@@ -1,4 +1,4 @@
-# QR Safety Check — User Manual
+# QR Shield — User Manual
 
 ## Scan a QR code
 1. Tap “Start camera scan”, allow camera permission and keep the QR code in the frame; or choose a photo/screenshot.

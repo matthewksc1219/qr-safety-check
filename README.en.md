@@ -1,6 +1,6 @@
-# QR Safety Check
+# QR Shield
 
-Pause after scanning: see the real main domain, full content and risk reasons in large text. Links never open automatically. A pure front-end PWA that works on-device — no account, ads, tracking or backend.
+Pause after scanning: see the real main domain, full content and risk reasons in large text. Links never open automatically. A pure front-end PWA that works on-device — no account, tracking or backend (free edition has a local demo ad slot only).
 
 ## Features
 - Camera QR scanning (BarcodeDetector first, local jsQR fallback for iPhone Safari), photo/screenshot decoding, paste-to-check
@@ -26,7 +26,7 @@ python3 tests/browser_test.py
 python3 scripts/automate.py
 ```
 
-Status: private pilot build, not publicly deployed. Name/trademark not yet checked.
+Status: v1.0.1 public pilot build; the GitHub repository is public, but no website is deployed, no real ads are connected and no payment is taken. See docs/BRAND_NAME_ICON.md for the quick name check (not legal advice).
 
 ## Ads and paid edition (architecture)
 

@@ -45,9 +45,9 @@ def main():
                 page.screenshot(path=str(SHOTS / 'mobile-result.png'), full_page=True)
                 # language switch
                 page.select_option('#langSelect', 'en')
-                check('english switch', 'QR Safety Check' in page.inner_text('h1'))
+                check('english switch', 'QR Shield' in page.inner_text('h1'))
                 page.select_option('#langSelect', 'zh-Hans')
-                check('simplified switch', '防骗' in page.inner_text('h1'))
+                check('simplified switch', '扫前停一停 QR Shield' in page.inner_text('h1'))
                 page.select_option('#langSelect', 'zh-Hant')
                 # advanced + batch
                 page.click('#modeAdvanced')

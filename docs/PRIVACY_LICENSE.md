@@ -1,14 +1,14 @@
 # 私隱、授權與第三方聲明
 
 ## 私隱
-- 無帳號、無廣告、無分析追蹤、無後端。
+- 無帳號、無分析追蹤（免費版只有本機廣告示範位，未接真廣告）、無後端。
 - 相機畫面、相片、QR 內容、批量內容只喺用戶裝置本機處理；唔自動外傳、唔跟隨轉址、唔抓取目標網站。
 - 只有用戶主動按掣，先會複製內容、開啟官方防騙視伏器頁面、致電 18222 或開啟已檢查連結；複製去防騙視伏器唔會自動填入或傳送網址。
 - 語言、模式、字體、主題等偏好只存 localStorage。檢查歷史預設不保存；進階模式主動開啟後只存本機，可一按清除。Wi-Fi 密碼等敏感內容喺結果同歷史預設遮蔽。
 - 不加入 AI Agent Key，避免不可信 QR 內容送去第三方。
 
 ## 本程式授權
-MIT License，見根目錄 LICENSE。名稱「QR 防騙檢查 / QR Safety Check」未做商標查核，公開使用前須再確認。「QR Code」為 DENSO WAVE INCORPORATED 註冊商標。
+MIT License，見根目錄 LICENSE。產品名「掃前停一停 QR Shield」已做快速網上查核（非法律意見，見 docs/BRAND_NAME_ICON.md）；英文「QR Shield」已有同類產品使用，正式商業推廣前須再做商標查核。「QR Code」為 DENSO WAVE INCORPORATED 註冊商標。
 
 ## 第三方庫（本機打包，不靠 CDN）
 - jsQR 1.4.0（解碼後備）— Apache License 2.0，授權全文見 js/vendor/jsQR-LICENSE.txt。來源：npm jsqr@1.4.0，integrity sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==。已檢查打包檔無 fetch/XMLHttpRequest/WebSocket 網絡呼叫。

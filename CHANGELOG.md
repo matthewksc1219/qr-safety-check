@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-19
+- Kenny 正式定名「掃前停一停 QR Shield」（簡體：扫前停一停 QR Shield；英文：QR Shield），全面取代 QR安心掃／QR Safety Check 工作名：介面三語、title/meta、manifest、列印卡、README／手冊／私隱／品牌文件、打包報告。
+- 快速撞名查核：中文短語未見同名產品；英文「QR Shield」已有同類產品及域名使用，風險已記錄於 docs/BRAND_NAME_ICON.md（非法律意見），未註冊域名／社交帳號。
+- Footer 改為誠實狀態：公開試點版（GitHub 倉庫公開、網站未部署）；Service Worker 快取版本更新。
+
 ## 1.0.0 — 2026-12-19
 - 首個完整 WebApp 版：相機掃描、相片解碼、貼上檢查、QR 生成（PNG/SVG/列印）。
 - 本機風險規則 v1.0.0：短網址、仿冒子域名、@ 混淆、IP、punycode、HTTP、異常端口、危險 scheme、參數藏轉址、下載檔、迫切字眼、深子域名、長網址/編碼。

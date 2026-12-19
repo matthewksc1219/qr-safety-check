@@ -1,14 +1,14 @@
 # 隐私、授权与第三方声明
 
 ## 隐私
-- 无账号、无广告、无分析追踪、无后端。
+- 无账号、无分析追踪（免费版只有本机广告示范位，未接真广告）、无后端。
 - 相机画面、照片、QR 内容、批量内容只在用户设备本机处理；不自动外传、不跟随跳转、不抓取目标网站。
 - 只有用户主动按按钮，才会复制内容、打开官方防骗视伏器页面、致电 18222 或打开已检查链接；复制去防骗视伏器不会自动填入或传送网址。
 - 语言、模式、字体、主题等偏好只存 localStorage。检查历史默认不保存；进阶模式主动开启后只存本机，可一按清除。Wi-Fi 密码等敏感内容在结果和历史默认遮蔽。
 - 不加入 AI Agent Key，避免不可信 QR 内容送去第三方。
 
 ## 授权
-本程式 MIT License，见根目录 LICENSE。名称未做商标查核，公开使用前须再确认。「QR Code」为 DENSO WAVE INCORPORATED 注册商标。
+本程式 MIT License，见根目录 LICENSE。产品名「扫前停一停 QR Shield」已做快速网上查核（非法律意见，见 docs/BRAND_NAME_ICON.md）；英文「QR Shield」已有同类产品使用，正式商业推广前须再做商标查核。「QR Code」为 DENSO WAVE INCORPORATED 注册商标。
 
 ## 第三方库（本机打包，不靠 CDN）
 - jsQR 1.4.0 — Apache License 2.0，全文见 js/vendor/jsQR-LICENSE.txt；已检查无网络呼叫。
